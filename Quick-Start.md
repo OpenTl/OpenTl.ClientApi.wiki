@@ -1,5 +1,3 @@
-# Quick Start
-
 ### You can get the settings for Telegram [here](https://my.telegram.org/apps)
 
 ## Init connection and authenticate
