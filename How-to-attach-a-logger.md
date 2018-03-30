@@ -1,9 +1,9 @@
-The TelegramClient library supports the log4net log to track its work
+The OpenTl.ClientApi library supports the log4net log to track its work
 
 To attach a logger, you need to add this code to the application:
 
 ```C#
-var repo = LogManager.GetRepository(typeof(ITelegramClient).GetTypeInfo().Assembly);
+var repo = LogManager.GetRepository(typeof(INettyBootstrapper).GetTypeInfo().Assembly);
 XmlConfigurator.Configure(repo, new FileInfo("log4net.config"));
 ```
 you also need to create a new log4net.config file
