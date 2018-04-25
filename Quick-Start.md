@@ -115,10 +115,15 @@ var currentState = await clientApi.UpdatesService.GetCurrentStateAsync().Configu
 // ...
 
 // Get the difference from the state
-var DifferenceFromState = await client.UpdatesService.GetUpdatesFromState(currentState).ConfigureAwait(false);
+var differenceFromState = await client.UpdatesService.GetUpdatesFromState(currentState).ConfigureAwait(false);
 
-// ...
-// Handle the difference
-// ...
+TDifference difference = differenceFromState as TDifference;
 
+foreach(var update in difference.OtherUpdates) {
+    //handle IUpdate
+}
+
+foreach(var message in difference.NewMessages) {
+    //handle IMessage
+}
 ```
