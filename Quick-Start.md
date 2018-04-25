@@ -115,7 +115,7 @@ var currentState = await clientApi.UpdatesService.GetCurrentStateAsync().Configu
 // ...
 
 // Get updates from the state
-var updatesFromState = await client.UpdatesService.GetUpdatesAsync(currentState).ConfigureAwait(false);
+var updatesFromState = await client.UpdatesService.GetUpdatesFromState(currentState).ConfigureAwait(false);
 
  // handle updates
 switch (updatesFromState)
