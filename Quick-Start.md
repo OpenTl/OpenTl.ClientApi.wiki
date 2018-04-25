@@ -114,25 +114,11 @@ var currentState = await clientApi.UpdatesService.GetCurrentStateAsync().Configu
 // Any time after
 // ...
 
-// Get updates from the state
-var updatesFromState = await client.UpdatesService.GetUpdatesFromState(currentState).ConfigureAwait(false);
+// Get the difference from the state
+var DifferenceFromState = await client.UpdatesService.GetUpdatesFromState(currentState).ConfigureAwait(false);
 
- // handle updates
-switch (updatesFromState)
-{
-    case TUpdates updates:
-        break;
-    case TUpdatesCombined updatesCombined:
-        break;
-    case TUpdateShort updateShort:
-        break;
-    case TUpdateShortChatMessage updateShortChatMessage:
-        break;
-    case TUpdateShortMessage updateShortMessage:
-        break;
-    case TUpdateShortSentMessage updateShortSentMessage:
-        break;
-    case TUpdatesTooLong updatesTooLong:
-        break;
-}
+// ...
+// Handle the difference
+// ...
+
 ```
