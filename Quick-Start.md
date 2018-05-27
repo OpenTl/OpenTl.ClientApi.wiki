@@ -79,7 +79,7 @@ The additional logic from the developer is not required. Updates come at once. I
 
 ``` C#
 // Send message to myself
-await clientApi.UpdatesService += update =>
+await clientApi.UpdatesService.RecieveUpdates += update =>
 {
     // handle updates
      switch (update)
