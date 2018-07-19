@@ -54,7 +54,18 @@ if (!clientApi.AuthService.CurrentUserId.HasValue){
     }
 }
 ```
-
+## Register new user
+``` C#
+TUser user;
+try
+{
+    user = await clientApi.AuthService.SignInAsync(phoneNumber, sentCode, PhoneCode).ConfigureAwait(false);
+}
+catch (PhoneNumberUnoccupiedException)
+{
+    user = await clientApi.AuthService.SignUpAsync(phoneNumber, sentCode, PhoneCode, "Test", "Test") .ConfigureAwait(false);
+}
+```
 ## Send the message
 
 ``` C#
