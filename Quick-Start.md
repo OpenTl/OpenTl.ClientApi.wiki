@@ -82,7 +82,7 @@ var inputUser = new TInputPeerUser
 await clientApi.MessagesService.SendMessageAsync(inputUser, "Hello").ConfigureAwait(false);
 ```
 
-## Recive message
+## Recive message **auto-updates**
 
 ### Subscribe to event UpdatesService.RecieveUpdates
 
