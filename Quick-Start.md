@@ -82,15 +82,12 @@ var inputUser = new TInputPeerUser
 await clientApi.MessagesService.SendMessageAsync(inputUser, "Hello").ConfigureAwait(false);
 ```
 
-## Recive message **auto-updates**
-
-### Subscribe to event UpdatesService.RecieveUpdates
+## Recive message (**auto-updates**)
 
 The additional logic from the developer is not required. Updates come at once. If you miss an update, it will no longer come
 
 ``` C#
-// Send message to myself
-await clientApi.UpdatesService.RecieveUpdates += update =>
+await clientApi.UpdatesService.AutoReceiveUpdates += update =>
 {
     // handle updates
      switch (update)
@@ -113,7 +110,26 @@ await clientApi.UpdatesService.RecieveUpdates += update =>
 };
 ```
 
-### Receive updates by states (manually)
+## Recive message (**manual updates**)
+``` C#
+clientApi.UpdatesService.StartReceiveUpdates(TimeSpan.FromSeconds(1));
+// Send message to myself
+await clientApi.UpdatesService.ManualReceiveUpdates += diff =>
+{
+    // handle updates
+     switch (diff)
+            {
+                case TDifference difference:
+                    break;
+                case TDifferenceSlice differenceSlice:
+                    break;
+                case TDifferenceTooLong differenceTooLong:
+                    break;
+            }
+};
+```
+
+## Receive updates by states (manually)
 
 It does not depend on whether there is a connection or not. The application can be turned off. The developer implements the logic of updating the status and requesting updates himself.
 
