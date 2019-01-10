@@ -6,3 +6,6 @@ To disable connect to Telegram server with IPv6, you need set the property UseIP
 To connect a proxy, it is necessary in the client settings to fill in the field Socks5Proxy 
 [Link](https://github.com/OpenTl/OpenTl.ClientApi/blob/cfa6ce3f7cae8bf168a495021b74aafd1c88fdbb/src/OpenTl.ClientApi/FactorySettings.cs#L68)
 
+### The library consumes a lot of RAM?
+You must configure the Dotnetty library
+[Link](https://github.com/Azure/DotNetty/issues/344#issuecomment-360341353)
