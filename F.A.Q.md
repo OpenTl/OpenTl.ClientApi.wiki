@@ -3,6 +3,6 @@ To disable connect to Telegram server with IPv6, you need set the property UseIP
 [Link](https://github.com/OpenTl/OpenTl.ClientApi/blob/5136d929d032a4f9f3cc4177ec98d9111eaf2c7f/src/OpenTl.ClientApi/FactorySettings.cs#L27)
 
 ### How to add socks5 proxy?
-To connect a proxy, it is necessary in the client settings to fill in the field Socks5Proxy
+To connect a proxy, it is necessary in the client settings to fill in the field Socks5Proxy 
+[Link](https://github.com/OpenTl/OpenTl.ClientApi/blob/cfa6ce3f7cae8bf168a495021b74aafd1c88fdbb/src/OpenTl.ClientApi/FactorySettings.cs#L68)
 
-https://github.com/OpenTl/OpenTl.ClientApi/blob/cfa6ce3f7cae8bf168a495021b74aafd1c88fdbb/src/OpenTl.ClientApi/FactorySettings.cs#L68
