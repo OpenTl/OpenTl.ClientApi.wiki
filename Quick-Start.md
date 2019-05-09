@@ -9,9 +9,9 @@ using OpenTl.Schema;
 
 var settings = new FactorySettings
     {
-        AppHash = //e.g 456a6654ad8f52c54bc4542505884cad
+        AppHash = // e.g 456a6654ad8f52c54bc4542505884cad
         AppId = // e.g 12345
-        ServerAddress = //e.g 149.154.167.50
+        ServerAddress = // e.g 149.154.167.50
         ServerPublicKey = // e.g -----BEGIN RSA PUBLIC KEY-----\nMIIBCgKCAQEAwVACPi9w23mF3tBk...
         ServerPort = // e.g 443
         SessionTag = "session", // by defaut
@@ -26,7 +26,7 @@ var settings = new FactorySettings
                         }
     };
 
-//Create the client
+// Create the client
 var clientApi = await ClientFactory.BuildClientAsync(settings).ConfigureAwait(false);
 
 // If the user is not authenticated
@@ -89,7 +89,7 @@ The additional logic from the developer is not required. Updates come at once. I
 ``` C#
 await clientApi.UpdatesService.AutoReceiveUpdates += update =>
 {
-    // handle updates
+    // Handle updates
      switch (update)
         {
             case TUpdates updates:
@@ -116,7 +116,7 @@ clientApi.UpdatesService.StartReceiveUpdates(TimeSpan.FromSeconds(1));
 // Send message to myself
 await clientApi.UpdatesService.ManualReceiveUpdates += diff =>
 {
-    // handle updates
+    // Handle updates
      switch (diff)
             {
                 case TDifference difference:
@@ -147,11 +147,11 @@ var differenceFromState = await client.UpdatesService.GetUpdatesFromState(curren
 TDifference difference = differenceFromState as TDifference;
 
 foreach(var update in difference.OtherUpdates) {
-    //handle IUpdate
+    // Handle IUpdate
 }
 
 foreach(var message in difference.NewMessages) {
-    //handle IMessage
+    // Handle IMessage
 }
 ```
 
