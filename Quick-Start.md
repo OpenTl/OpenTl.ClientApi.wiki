@@ -154,3 +154,41 @@ foreach(var message in difference.NewMessages) {
     //handle IMessage
 }
 ```
+
+## Use a SOCKS5 Proxy
+
+When Telegram is blocked you can use a SOCKS5 proxy.
+
+You can add the following method to create a `Socks5ProxyConfig` to fill in the `ProxyConfig` variable of the `FactorySettings` object.
+
+``` C#
+public static Socks5ProxyConfig ProxyCreate(string ip, int port, string user = null, string pass = null)
+{
+	Socks5ProxyConfig proxyConfig = null;
+
+	if (!string.IsNullOrEmpty(ip))
+	{
+		proxyConfig = new Socks5ProxyConfig
+		{
+			Endpoint = new IPEndPoint(IPAddress.Parse(ip), port),
+			Password = string.IsNullOrEmpty(pass) ? null : pass,
+			Username = string.IsNullOrEmpty(user) ? null : user,
+		};
+	}
+
+	return proxyConfig;
+}
+```
+
+And then use it like this:
+``` C#
+var settings = new FactorySettings
+{
+...
+	ServerAddress = serverAddress, //e.g 149.154.167.50
+	ServerPublicKey = rsaPublicKey, // e.g -----BEGIN RSA PUBLIC KEY-----\nMIIBCgKCAQEAwVACPi9w23mF3tBk...
+	ServerPort = serverPort,
+	ProxyConfig = ProxyCreate("1.2.3.4", 1234),
+...
+};
+```
