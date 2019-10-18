@@ -1,5 +1,7 @@
 ### You can get the settings for Telegram [here](https://my.telegram.org/apps)
 
+All the code below are examples only
+
 ## Init connection and authenticate
 
 ``` C#
@@ -167,7 +169,7 @@ if (message.Media is TMessageMediaPhoto messageMediaPhoto)
 		// Be sure to do this in a seperate task, else it will wait indefinately because you cannot process messages and sending requests at the same thread
 		Task.Run(() =>
 		{
-			byte[] fileBytes = TelegramClient.FileService.DownloadFullFileAsync(new TInputFileLocation
+			byte[] fileBytes = clientApi.FileService.DownloadFullFileAsync(new TInputFileLocation
 			{
 				FileReference = (photosize.Location as TFileLocation).FileReference,
 				VolumeId = photosize.Location.VolumeId,
@@ -188,10 +190,10 @@ IInputFile inputFile;
 
 using (FileStream fileStream = File.Open(signalFile, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
 {
-	inputFile = TelegramClient.FileService.UploadFileAsync(signalFile, fileStream).Result;
+	inputFile = clientApi.FileService.UploadFileAsync(signalFile, fileStream).Result;
 }
 
-var result = TelegramClient.MessagesService.SendMediaAsync(new TInputPeerChannel { ChannelId = TheChannelId, AccessHash = TheAccessHashOfChannel }, new TInputMediaUploadedPhoto { File = inputFile }, "A caption if wanted or empty string").Result;
+var result = clientApi.MessagesService.SendMediaAsync(new TInputPeerChannel { ChannelId = TheChannelId, AccessHash = TheAccessHashOfChannel }, new TInputMediaUploadedPhoto { File = inputFile }, "A caption if wanted or empty string").Result;
 ```
 
 ## Use a SOCKS5 Proxy
