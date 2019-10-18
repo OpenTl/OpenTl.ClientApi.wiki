@@ -155,6 +155,45 @@ foreach(var message in difference.NewMessages) {
 }
 ```
 
+## Downloading a file
+
+``` C#
+if (message.Media is TMessageMediaPhoto messageMediaPhoto)
+{
+	if (messageMediaPhoto.Photo is TPhoto photo)
+	{
+		TPhotoSize photosize = photo.Sizes.OfType<TPhotoSize>().OrderByDescending(m => m.Size).FirstOrDefault();
+
+		// Be sure to do this in a seperate task, else it will wait indefinately because you cannot process messages and sending requests at the same thread
+		Task.Run(() =>
+		{
+			byte[] fileBytes = TelegramClient.FileService.DownloadFullFileAsync(new TInputFileLocation
+			{
+				FileReference = (photosize.Location as TFileLocation).FileReference,
+				VolumeId = photosize.Location.VolumeId,
+				LocalId = photosize.Location.LocalId,
+				Secret = photosize.Location.Secret
+			}, CancellationToken.None).Result;
+
+			File.WriteAllBytes("File.jpg", fileBytes);
+		});
+	}
+}
+```
+
+## Sending a file
+
+``` C#
+IInputFile inputFile;
+
+using (FileStream fileStream = File.Open(signalFile, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+{
+	inputFile = TelegramClient.FileService.UploadFileAsync(signalFile, fileStream).Result;
+}
+
+var result = TelegramClient.MessagesService.SendMediaAsync(new TInputPeerChannel { ChannelId = TheChannelId, AccessHash = TheAccessHashOfChannel }, new TInputMediaUploadedPhoto { File = inputFile }, "A caption if wanted or empty string").Result;
+```
+
 ## Use a SOCKS5 Proxy
 
 When Telegram is blocked you can use a SOCKS5 proxy.
